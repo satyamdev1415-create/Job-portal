@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="space-y-4">
+    <div class="flex items-center justify-between">
+        <h2 class="text-3xl font-semibold">{{ category|default:'Jobs' }} Listings</h2>
+        <p class="text-sm text-slate-500">{{ jobs.count }} positions available</p>
+    </div>
+
+    {% if jobs %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for job in jobs %}
+                <article class="border rounded-lg bg-white p-5 shadow-sm">
+                    <h3 class="text-xl font-bold"><a href="/jobs/detail/{{ job.id }}/" class="hover:text-blue-600">{{ job.title }}</a></h3>
+                    <p class="text-slate-600">{{ job.company }} • {{ job.Category.name }}</p>
+                    <p class="mt-3 text-slate-700">{{ job.description|truncatechars:150 }}</p>
+                    <a href="/jobs/detail/{{ job.id }}/" class="inline-block mt-4 px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700">View Details</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No jobs found for this category yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

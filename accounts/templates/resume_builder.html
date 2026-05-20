@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white shadow rounded-lg p-6">
+    <h2 class="text-2xl font-bold mb-3">Resume Builder (Basic)</h2>
+    <p class="text-slate-600 mb-4">Fill in your profile details to generate a basic resume template.</p>
+
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <input type="text" name="full_name" placeholder="Full Name" class="w-full border rounded p-2" required>
+        <input type="text" name="title" placeholder="Professional Title" class="w-full border rounded p-2" required>
+        <textarea name="summary" placeholder="Professional Summary" class="w-full border rounded p-2" rows="4" required></textarea>
+        <textarea name="skills" placeholder="Skills (comma separated)" class="w-full border rounded p-2" rows="3" required></textarea>
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Save Resume</button>
+    </form>
+</div>
+{% endblock %}
